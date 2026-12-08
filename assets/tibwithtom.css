@@ -1,0 +1,187 @@
+/* Thème « Tom tibétain » : reprend la charte de tibwithtom.com */
+:root {
+  --encre: #221e1a;
+  --encre-douce: #5d554b;
+  --filet: #e2d8c5;
+  --grenat: #7b2232;
+  --grenat-fonce: #651b29;
+  --indigo: #1a2341;
+  --indigo-clair: #c9cedd;
+  --lin: #f1ebdf;
+  --or: #d4aa45;
+  --turquoise: #1d6f68;
+  --papier: #fbf9f5;
+  --font-body: "Source Sans 3", "Noto Serif Tibetan", system-ui, sans-serif;
+  --font-heading: "EB Garamond", "Noto Serif Tibetan", Georgia, serif;
+  --font-tib: "Noto Serif Tibetan", serif;
+}
+
+html body {
+  font-family: var(--font-body);
+  font-size: 17px;
+  color: var(--encre);
+  background: var(--papier);
+  padding: 0;
+}
+
+/* ---------- Barre du site ---------- */
+html body header.ttb-bar {
+  display: block;
+  color: var(--encre);
+  background: var(--papier);
+  border-bottom: 1px solid var(--filet);
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.ttb-bar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.ttb-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--encre);
+}
+.ttb-logo-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 4px;
+  background: var(--grenat);
+  color: var(--papier);
+  font-family: var(--font-tib);
+  font-size: 20px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ttb-logo-name {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 500;
+}
+.ttb-nav {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+.ttb-nav a {
+  color: var(--encre-douce);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.ttb-nav a:hover { color: var(--grenat); }
+
+/* ---------- Pied de page ---------- */
+html body footer.ttb-footer {
+  padding: 0;
+  margin: 0;
+  opacity: 1;
+  border: 0;
+  text-align: left;
+  font-family: var(--font-body);
+  background: var(--indigo);
+  color: var(--indigo-clair);
+  margin-top: 0;
+}
+.ttb-footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 15px;
+}
+.ttb-footer .ttb-logo { color: var(--papier); }
+.ttb-footer a { color: var(--or); text-decoration: none; }
+.ttb-footer a:hover { text-decoration: underline; }
+
+@media (max-width: 700px) {
+  .ttb-nav { display: none; }
+}
+
+/* ---------- Soutra du plant de riz : page unique (même gabarit que les douze actes) ---------- */
+html body {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+}
+html body .ttb-bar, html body .ttb-footer { line-height: 1.4; }
+
+/* Titre en bandeau indigo, comme l'accueil du site */
+html body > h1 {
+  background: var(--indigo);
+  color: var(--papier);
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 46px;
+  line-height: 1.15;
+  letter-spacing: 0;
+  text-align: left;
+  margin: 0 0 48px;
+  padding: 52px max(24px, calc((100% - 850px) / 2)) 48px;
+}
+html body > h1::before {
+  content: var(--ttb-ornement, "");
+  display: block;
+  font-family: var(--font-tib);
+  color: var(--or);
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+/* Texte tibétain */
+html body #texte-tibetain {
+  max-width: 850px;
+  margin: 0 auto 64px;
+  font-family: var(--font-tib);
+  font-size: 26px;
+  line-height: 2.2;
+  color: var(--encre);
+  background: #fff;
+  border: 1px solid var(--filet);
+  border-top: 3px solid var(--grenat);
+  border-radius: 4px;
+  box-shadow: none;
+}
+html body #texte-tibetain > span[style] {
+  color: var(--grenat) !important;
+}
+
+/* Mots interactifs et infobulles */
+html body .mot-interactif:hover { background-color: rgba(212, 170, 69, 0.25); }
+html body .mot-interactif .fenetre-traduction {
+  background-color: rgba(26, 35, 65, 0.97);
+  color: var(--papier);
+  font-family: var(--font-body);
+  font-size: 15px;
+  border-radius: 4px;
+  backdrop-filter: none;
+}
+html body .mot-interactif .fenetre-traduction::after {
+  border-color: rgba(26, 35, 65, 0.97) transparent transparent transparent;
+}
+
+@media (max-width: 700px) {
+  html body > h1 { font-size: 32px; padding: 36px 22px; }
+  html body > h1::before { font-size: 34px; }
+  html body #texte-tibetain { margin: 0 12px 40px; padding: 24px 18px; font-size: 22px; }
+}

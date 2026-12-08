@@ -85,8 +85,25 @@
             transform: translateX(-50%) translateY(0);
         }
     </style>
+    <!-- ttb-theme -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Tibetan:wght@400;600&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/tibwithtom.css">
+    <style>:root { --ttb-ornement: "ས་ལུ་ལྗང་པ།"; }</style>
+    <!-- /ttb-theme -->
 </head>
 <body>
+    <!-- ttb-bar -->
+    <header class="ttb-bar"><div class="ttb-bar-inner">
+        <a class="ttb-logo" href="https://tibwithtom.com/"><span class="ttb-logo-mark">ཐ</span><span class="ttb-logo-name">Tom tibétain</span></a>
+        <nav class="ttb-nav">
+            <a href="index.html">Le Soutra du plant de riz</a>
+            <a href="https://tibwithtom.com/projets">Bibliothèque</a>
+            <a href="https://tibwithtom.com/">Le site ↗</a>
+        </nav>
+    </div></header>
+    <!-- /ttb-bar -->
 
     <h1>Soutra du plant de riz</h1>
     <div id="texte-tibetain"></div>
@@ -1161,5 +1178,11 @@
         // Injection du résultat final sécurisé
         document.getElementById('texte-tibetain').innerHTML = htmlFinal;
     </script>
+    <!-- ttb-footer -->
+    <footer class="ttb-footer"><div class="ttb-footer-inner">
+        <a class="ttb-logo" href="https://tibwithtom.com/"><span class="ttb-logo-mark">ཐ</span><span class="ttb-logo-name">Tom tibétain</span></a>
+        <span>Apprendre le tibétain en français, de l'alphabet aux textes. · <a href="https://tibwithtom.com/">tibwithtom.com</a></span>
+    </div></footer>
+    <!-- /ttb-footer -->
 </body>
 </html>
